@@ -10,12 +10,17 @@ export type Post = {
 const posts: Post[] = [
   {
     id: 1,
-    title: "React 초보 강의",
+    title: "React 기초 강의 - 10강",
     content: "React.js Typescript로 학습시작",
   },
   {
     id: 2,
     title: "Next.js 초보 강의",
+    content: "Nextjs 학습시작, 프론트엔드 + 백앤드 프레임워크",
+  },
+  {
+    id: 3,
+    title: "자바스크립트 초보 강의",
     content: "Nextjs 학습시작, 프론트엔드 + 백앤드 프레임워크",
   },
 ];
