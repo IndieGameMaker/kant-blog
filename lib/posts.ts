@@ -19,3 +19,13 @@ const posts: Post[] = [
     content: "Nextjs 학습시작, 프론트엔드 + 백앤드 프레임워크",
   },
 ];
+
+// 전체 데이터 반환
+export async function getPosts() {
+  return posts;
+}
+
+// 특정 id의 데이터 반환
+export async function getPost(id: number) {
+  return posts.find((post) => post.id === id);
+}
