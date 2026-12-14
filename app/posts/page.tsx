@@ -1,7 +1,8 @@
 import Link from "next/link";
 
 export default async function PostsPage() {
-  await new Promise((resolve) => setTimeout(resolve, 2000));
+  await new Promise((resolve) => setTimeout(resolve, 500));
+
   return (
     <div>
       <h1>게시글 목록</h1>
