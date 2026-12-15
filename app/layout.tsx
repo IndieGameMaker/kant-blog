@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "@/app/globals.css";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Kant Blog",
+  title: process.env.BLOG_NAME || "KANT Blog",
   description: "Next.js 블로그 실습",
 };
 
