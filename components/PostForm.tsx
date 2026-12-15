@@ -18,6 +18,10 @@ export default function PostForm({ action }: PostFormProps) {
       <label>
         내용 <textarea name="content" required></textarea>
       </label>
+      <button type="submit">저장</button>
+
+      {/* 서버가 반환한 메시지 출력 */}
+      <p>{state}</p>
     </form>
   );
 }
