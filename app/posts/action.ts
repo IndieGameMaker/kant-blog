@@ -10,6 +10,9 @@ export async function createPost(
   _prev: string,
   formData: FormData,
 ): Promise<string> {
+  // 테스트용 2초 지연
+  await new Promise<void>((resolve) => setTimeout(resolve, 2000));
+
   // 클라이언트로 부터 전송 받은 데이터
   const title = String(formData.get("title")).trim();
   const content = String(formData.get("content") || "").trim();
