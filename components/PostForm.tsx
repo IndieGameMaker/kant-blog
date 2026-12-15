@@ -11,7 +11,7 @@ export default function PostForm({ action }: PostFormProps) {
   const [state, formAction] = useActionState(action, "");
 
   return (
-    <form action="formAction">
+    <form action={formAction}>
       <label>
         제목 <input name="title" required></input>
       </label>
