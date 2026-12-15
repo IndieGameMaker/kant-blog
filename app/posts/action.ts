@@ -10,9 +10,16 @@ export async function createPost(
   _prev: string,
   formData: FormData,
 ): Promise<string> {
+  // 클라이언트로 부터 전송 받은 데이터
   const title = String(formData.get("title")).trim();
   const content = String(formData.get("content") || "").trim();
 
+  // 제목 , 내용 확인
+  if (!title || !content) {
+    return "제목과 내용을 입력하세요.";
+  }
+
   console.log(title, content);
+  // DB Insert 로직
   return "서버전송 완료";
 }
