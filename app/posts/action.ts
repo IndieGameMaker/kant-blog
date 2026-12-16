@@ -71,6 +71,9 @@ export async function deletePost(
 ): Promise<string> {
   const id = Number(formData.get("id"));
   try {
-    const result = await pool.query("");
+    const result = await pool.query("DELETE FROM public.posts WHERE id = $1", [
+      id,
+    ]);
+    if (result.rowCount === 0) return "삭제할 글이 없습니다.";
   } catch (error) {}
 }
