@@ -75,5 +75,11 @@ export async function deletePost(
       id,
     ]);
     if (result.rowCount === 0) return "삭제할 글이 없습니다.";
-  } catch (error) {}
+  } catch (error) {
+    console.error(error);
+    return "글 삭제에 실패했습니다.";
+  }
+  revalidatePath("/posts");
+  revalidatePath(`/posts/${id}`);
+  redirect("/posts");
 }
