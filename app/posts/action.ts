@@ -68,4 +68,6 @@ export async function updatePost(
 export async function deletePost(
   _prev: string,
   formData: FormData,
-): Promise<string> {}
+): Promise<string> {
+  const id = Number(formData.get("id"));
+}
