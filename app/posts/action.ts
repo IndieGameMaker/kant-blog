@@ -64,3 +64,8 @@ export async function updatePost(
   revalidatePath(`/posts/${id}`);
   redirect(`/posts/${id}`);
 }
+
+export async function deletePost(
+  _prev: string,
+  formData: FormData,
+): Promise<string> {}
