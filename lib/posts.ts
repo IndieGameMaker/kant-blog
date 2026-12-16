@@ -1,10 +1,3 @@
-// 게시글 형태로 객체 타입선언
-export type Post = {
-  id: number;
-  title: string;
-  content: string;
-};
-
 // TODO: DB로 전환
 // 샘플 데이터
 const posts: Post[] = [
