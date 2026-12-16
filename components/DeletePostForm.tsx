@@ -1,4 +1,3 @@
-// 클라이언트 컴포넌 트 명 시
 "use client";
 
 import { useActionState } from "react";
