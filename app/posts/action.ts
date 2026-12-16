@@ -60,4 +60,7 @@ export async function updatePost(
     console.error(error);
     return "글 수정 실패";
   }
+  revalidatePath("/posts");
+  revalidatePath(`/posts/${id}`);
+  redirect(`/posts/${id}`);
 }
