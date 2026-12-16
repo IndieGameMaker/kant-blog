@@ -70,4 +70,7 @@ export async function deletePost(
   formData: FormData,
 ): Promise<string> {
   const id = Number(formData.get("id"));
+  try {
+    const result = await pool.query("");
+  } catch (error) {}
 }
