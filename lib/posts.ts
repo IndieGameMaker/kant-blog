@@ -10,7 +10,7 @@ export async function getPosts(): Promise<Post[]> {
     "SELECT id, title, content FROM public.posts ORDER BY id DESC",
   );
 
-  return posts;
+  return result.rows;
 }
 
 // 특정 id의 데이터 반환
