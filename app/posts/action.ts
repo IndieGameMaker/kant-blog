@@ -2,7 +2,7 @@
 
 import { pool } from "@/lib/db";
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/dist/server/api-utils";
+import { redirect } from "next/navigation";
 
 /**
  * useActionState에 연결하는 서버 전용 함수
@@ -33,10 +33,31 @@ export async function createPost(
     );
   } catch (error) {
     console.error("글 저장 실패", error);
+    return "저장 실패";
   }
 
   // 화면 갱신
   revalidatePath("/posts");
   // 게시글 목록 페이지로 이동
   redirect("/posts");
+}
+
+export async function updatePost(
+  _prev: string,
+  formData: FormData,
+): Promise<string> {
+  const id = Number(formData.get("id"));
+  const title = String(formData.get("title")).trim();
+  const content = String(formData.get("content")).trim();
+
+  try {
+    const result = await pool.query(
+      "UPDATE public.posts SET title = $1, content = $2 WHERE id = $3",
+      [title, content, id],
+    );
+    if (result.rowCount === 0) return "수정할 글이 없습니다.";
+  } catch (error) {
+    console.error(error);
+    return "글 수정 실패";
+  }
 }
